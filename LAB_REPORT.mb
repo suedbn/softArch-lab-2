@@ -1,0 +1,24 @@
+# SE 3006 - Lab 02 Report
+
+**Name:** Şükriye Süeda Daban
+**Student ID:** 220717036
+
+## 1. Project Overview
+In this lab, I implemented a Modular Monolith architecture by decoupling the `catalog` and `orders` modules. 
+
+## 2. Implementation of Architectural Rules
+- **Information Hiding:** I used package-private access modifiers for `Product`, `ProductRepository`, and `CatalogServiceImpl`. This ensures these classes are not accessible from the `orders` package or `Main.java`.
+- **Interface-Based Communication:** The `orders` module interacts with the catalog strictly through the `CatalogService` interface.
+- **Dependency Injection via Factories:** I implemented `CatalogFactory` and `OrdersFactory` to handle the instantiation and wiring of hidden components.
+
+## 3. Test Results
+The system was tested in `Main.java` with the following scenarios:
+
+  --- Test Scenarios ---
+>>> New Request: Product ID=1, Quantity=2
+? Order Confirmed
+>>> New Request: Product ID=1, Quantity=10
+? ERROR: Insufficient stock
+
+## 4. Conclusion
+The refactoring successfully achieved low coupling and high cohesion by hiding internal module details and exposing only necessary APIs.
